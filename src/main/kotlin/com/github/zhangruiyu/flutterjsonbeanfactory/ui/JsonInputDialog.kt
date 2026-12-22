@@ -42,7 +42,8 @@ class MyInputValidator : InputValidator {
     }
 
     private fun inputIsValidJson(string: String) = try {
-        val jsonElement = JsonParser().parse(string)
+        // 使用 Gson 的静态解析入口，仍然只允许对象或数组作为根节点。
+        val jsonElement = JsonParser.parseString(string)
         (jsonElement.isJsonObject || jsonElement.isJsonArray)
     } catch (e: JsonSyntaxException) {
         false

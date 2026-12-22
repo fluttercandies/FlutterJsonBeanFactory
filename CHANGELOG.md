@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+## 5.3.2
+
+### Changed
+
+- Support IntelliJ IDEA 2026.3 (build 263) with the Swing JSON-to-Dart dialog introduced in 5.3.1, avoiding the missing `CellBuilder` error in older plugin versions (#186).
+
 ## 5.3.1
 
 ### Fixed

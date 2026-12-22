@@ -22,6 +22,10 @@
     <depends>Dart</depends>
     <depends>org.jetbrains.kotlin</depends>
     <depends>io.flutter</depends>
+    <!-- 生成代码时只借用 Kotlin 的 AST 遍历工具，不依赖 K1 或 K2 的语义分析。 -->
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK1="true" supportsK2="true"/>
+    </extensions>
     <actions>
         <!-- Add your actions here -->
         <action id="FlutterBeanFactory.ID" class="com.github.zhangruiyu.flutterjsonbeanfactory.action.dart_to_helper.FlutterBeanFactoryAction"

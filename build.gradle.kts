@@ -120,6 +120,10 @@ intellijPlatform {
     pluginVerification {
         ides {
             recommended()
+            // 额外验证指定的 IDE，避免推荐列表更新后漏掉已修复的版本。
+            providers.gradleProperty("pluginVerifierIdeVersions").get().split(',').forEach {
+                create("IU", it.trim())
+            }
         }
     }
 }
@@ -214,10 +218,6 @@ tasks {
                 getOrNull(properties("pluginVersion")) ?: getLatest()
             }.toHTML()
         })
-    }
-
-    runPluginVerifier {
-        ideVersions.set(properties("pluginVerifierIdeVersions").split(',').map(String::trim).filter(String::isNotEmpty))
     }
 
     // Configure UI tests plugin
